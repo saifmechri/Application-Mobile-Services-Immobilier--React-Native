@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "516423305232",
+    "project_id": "immo-app-3em",
+    "storage_bucket": "immo-app-3em.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516423305232:android:cab1da0b245f0f448b6295",
+        "android_client_info": {
+          "package_name": "com.immoapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "516423305232-8oadea1mrbd7tg05ohevgd4b6lsgm99g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_0c0d44A1QmV1hCNrISEzggV6iv0Cbo4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "516423305232-8oadea1mrbd7tg05ohevgd4b6lsgm99g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

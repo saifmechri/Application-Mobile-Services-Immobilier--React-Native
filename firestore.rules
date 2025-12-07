@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read any user
+      allow read: if request.auth != null;
+      // Users can only write their own data
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Properties collection
+    match /properties/{propertyId} {
+      // Anyone can read properties (public listings)
+      allow read: if true;
+      // Only authenticated users can create
+      allow create: if request.auth != null;
+      // Only the owner can update or delete
+      allow update, delete: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+    }
+    
+    // Conversations collection
+    match /conversations/{conversationId} {
+      // Users can read conversations they are part of
+      allow read: if request.auth != null && 
+        request.auth.uid in resource.data.participants;
+      // Users can create conversations they are part of
+      allow create: if request.auth != null && 
+        request.auth.uid in request.resource.data.participants;
+      // Users can update conversations they are part of
+      allow update: if request.auth != null && 
+        request.auth.uid in resource.data.participants;
+    }
+    
+    // Messages collection (TOP-LEVEL - IMPORTANT!)
+    match /messages/{messageId} {
+      // Anyone authenticated can read messages
+      // (We filter by conversationId in the query)
+      allow read: if request.auth != null;
+      
+      // Users can create messages if they are the sender
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.senderId;
+      
+      // Users can update messages (for read status)
+      allow update: if request.auth != null;
+      
+      // No one can delete messages
+      allow delete: if false;
+    }
+    
+    // Favorites collection
+    match /favorites/{userId} {
+      // Users can only read and write their own favorites
+      allow read, write: if request.auth != null && 
+        request.auth.uid == userId;
+    }
+  }
+}
